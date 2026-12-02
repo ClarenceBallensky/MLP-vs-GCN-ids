@@ -27,7 +27,7 @@ All of these except `torch_geometric` come preinstalled in Colab; the notebook i
 ## Where the Main Code Is Located
 - `MLP_vs_GCN_Intrusion_Detection.ipynb`: **the main notebook**, containing the data checks, split, MLP training, graph construction, GCN training, and comparison.
 - `Build_Sample.ipynb`: how the data sample was created (optional; not needed to run the project).
-- `results.png`: the comparison figure shown below.
+- `Results.png`: the comparison figure shown below.
 
 ## Results
 Test set: 45,001 flows, 6.05% of which are attacks. Precision, recall, and F1 are computed for the attack class.
@@ -37,7 +37,7 @@ Test set: 45,001 flows, 6.05% of which are attacks. Precision, recall, and F1 ar
 | MLP | 0.9993 | 0.9898 | 0.9985 | 0.9942 | 28 | 4 |
 | GCN | 0.9993 | 0.9887 | 1.0000 | 0.9943 | 31 | 0 |
 
-![Test metrics and errors for the MLP and GCN](results.png)
+![Test metrics and errors for the MLP and GCN](Results.png)
 
 - The models differ by 0.0001 in F1 and by one flow in total errors (32 for the MLP, 31 for the GCN).
 - All 4 attacks the MLP missed were `Infiltration - NMAP Portscan` flows, and the GCN caught all of them. This is consistent with a port scan looking like an ordinary short flow on its own but suspicious next to the other probes from the same source IP. It is a hypothesis, not a tested explanation, and it rests on 4 flows from a single run.
